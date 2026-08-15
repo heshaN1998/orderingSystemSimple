@@ -47,4 +47,30 @@ public class UserService {
         return mapToResponse(user);
     }
 
+
+
+    public UserResponseDTO updateUser(Long id,UserRequestDTO requestDTO) {
+        User user = userRepository.findById(id).orElseThrow(() -> new RuntimeException("user not found"));
+
+        if (!user.getEmail().equals(requestDTO.getEmail())
+                && userRepository.existsByEmail(requestDTO.getEmail())) {
+            throw new RuntimeException("Email already exists");
+        } else {
+            user.setName(requestDTO.getName());
+            user.setEmail(requestDTO.getEmail());
+
+            User updatedUser = userRepository.save(user);
+            return mapToResponse(updatedUser);
+        }
+    }
+
+    public void deleteUser(Long id) {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        userRepository.delete(user);
+    }
+
+
 }

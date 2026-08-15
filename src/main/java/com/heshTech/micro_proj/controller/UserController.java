@@ -42,4 +42,23 @@ public class UserController {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> updateUser(
+            @PathVariable Long id,
+            @RequestBody UserRequestDTO requestDTO) {
+
+        return ResponseEntity.ok(
+                userService.updateUser(id, requestDTO)
+        );
+    }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(
+            @PathVariable Long id) {
+
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
 }
